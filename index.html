@@ -1,0 +1,838 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMEZONE | Gaming Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090b12;
+    color: white;
+    transition: .3s;
+}
+
+header {
+    height: 75px;
+    padding: 0 8%;
+    background: #111521;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #252c3b;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #ff3434;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #c5c9d4;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ff3434;
+}
+
+.theme {
+    background: #252c3b;
+    border: none;
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 570px;
+    padding: 100px 10%;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, #090b12 15%, #090b12dd 60%, transparent),
+    url("https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 600px;
+    animation: appear 1s ease;
+}
+
+.hero small {
+    color: #ff3434;
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 85px);
+    margin: 25px 0;
+    line-height: 1.1;
+}
+
+.hero h1 span {
+    color: #ff3434;
+}
+
+.hero p {
+    color: #b5bac7;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 16px 30px;
+    background: #ff3434;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #d91d1d;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #ff343455;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    padding: 45px;
+    background: #111521;
+    text-align: center;
+}
+
+.stat h2 {
+    font-size: 35px;
+    color: #ff3434;
+}
+
+.stat p {
+    color: #999;
+    margin-top: 10px;
+}
+
+section {
+    padding: 85px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading small {
+    color: #ff3434;
+    letter-spacing: 4px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    margin-top: 15px;
+}
+
+.search-area {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.search-area input,
+.search-area select {
+    padding: 15px;
+    width: 250px;
+    border: 1px solid #303849;
+    background: #151c2a;
+    color: white;
+    border-radius: 8px;
+    outline: none;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: #151c2a;
+    border: 1px solid #252e40;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #ff3434;
+    box-shadow: 0 10px 30px #ff343422;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.category {
+    color: #ff3434;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.card h3 {
+    margin: 13px 0;
+    font-size: 21px;
+}
+
+.card p {
+    color: #a6adbd;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 60px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.rating {
+    color: #ffc34d;
+    font-size: 13px;
+}
+
+.card button {
+    background: #ff3434;
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #d91d1d;
+}
+
+.favorites {
+    background: #111521;
+}
+
+.favorite-list {
+    max-width: 700px;
+    margin: auto;
+}
+
+.favorite-item {
+    padding: 20px;
+    background: #1a2232;
+    margin: 12px 0;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.about {
+    text-align: center;
+}
+
+.about p {
+    max-width: 650px;
+    margin: 20px auto;
+    color: #a6adbd;
+    line-height: 1.9;
+}
+
+.contact {
+    background: #111521;
+    text-align: center;
+}
+
+.contact input,
+.contact textarea {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: 15px auto;
+    padding: 15px;
+    background: #202a3c;
+    border: 1px solid #303849;
+    color: white;
+    border-radius: 8px;
+}
+
+.contact textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+footer {
+    padding: 35px;
+    text-align: center;
+    color: #8991a2;
+    line-height: 2;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: #000c;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    padding: 20px;
+}
+
+.modal-box {
+    background: #1a2232;
+    padding: 40px;
+    border-radius: 15px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    animation: appear .3s;
+}
+
+.modal-box h2 {
+    margin-bottom: 20px;
+    color: #ff3434;
+}
+
+.modal-box p {
+    color: #b5bac7;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.close {
+    float: right;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#message {
+    color: #55df91;
+    margin-top: 15px;
+}
+
+body.light {
+    background: #eef0f5;
+    color: #151a27;
+}
+
+body.light header,
+body.light .stats,
+body.light .favorites,
+body.light .contact {
+    background: #dce1ed;
+}
+
+body.light .card,
+body.light .favorite-item {
+    background: white;
+    color: #151a27;
+}
+
+body.light .card p,
+body.light .about p {
+    color: #555;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 1000px) {
+    .games {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        height: auto;
+        padding: 20px;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .games {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+    .search-area {
+        flex-direction: column;
+    }
+
+    .search-area input,
+    .search-area select {
+        width: 100%;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GAME<span>ZONE</span></div>
+
+    <nav>
+        <a href="#home">Головна</a>
+        <a href="#games">Ігри</a>
+        <a href="#favorites">Обране</a>
+        <a href="#about">Про нас</a>
+    </nav>
+
+    <button class="theme" onclick="toggleTheme()">🌙</button>
+</header>
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <small>WELCOME TO GAMEZONE</small>
+        <h1>ENTER THE<br><span>GAME WORLD</span></h1>
+
+        <p>
+            Відкривай нові світи, знаходь улюблені ігри,
+            досліджуй популярні проєкти та насолоджуйся
+            справжньою атмосферою геймінгу.
+        </p>
+
+        <a href="#games" class="btn">ДО КАТАЛОГУ →</a>
+    </div>
+</div>
+
+<div class="stats">
+    <div class="stat">
+        <h2 id="totalGames">8</h2>
+        <p>Ігор</p>
+    </div>
+
+    <div class="stat">
+        <h2>4</h2>
+        <p>Жанри</p>
+    </div>
+
+    <div class="stat">
+        <h2>2026</h2>
+        <p>Рік створення</p>
+    </div>
+</div>
+
+<section id="games">
+
+    <div class="section-heading">
+        <small>EXPLORE GAMES</small>
+        <h2>КАТАЛОГ ІГОР</h2>
+    </div>
+
+    <div class="search-area">
+        <input type="text" id="search"
+        placeholder="🔎 Пошук гри..." oninput="filterGames()">
+
+        <select id="genre" onchange="filterGames()">
+            <option value="all">Усі жанри</option>
+            <option value="sandbox">Sandbox</option>
+            <option value="action">Action</option>
+            <option value="shooter">Shooter</option>
+            <option value="adventure">Adventure</option>
+        </select>
+    </div>
+
+    <div class="games" id="gameGrid">
+
+        <div class="card" data-genre="sandbox" data-name="minecraft">
+            <img src="https://images.unsplash.com/photo-1607513746994-51f730a44832?w=600" alt="Minecraft">
+            <div class="card-content">
+                <span class="category">SANDBOX</span>
+                <h3>Minecraft</h3>
+                <p>Будуй, досліджуй та виживай у нескінченному світі.</p>
+                <div class="card-footer">
+                    <span class="rating">⭐ 9.5</span>
+                    <button onclick="showGame('Minecraft')">Детальніше</button>
+                    <button onclick="addFavorite('Minecraft')">❤️</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-genre="action" data-name="gta v">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="GTA">
+            <div class="card-content">
+                <span class="category">ACTION</span>
+                <h3>GTA V</h3>
+                <p>Величезний відкритий світ та цікаві пригоди.</p>
+                <div class="card-footer">
+                    <span class="rating">⭐ 9.2</span>
+                    <button onclick="showGame('GTA V')">Детальніше</button>
+                    <button onclick="addFavorite('GTA V')">❤️</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-genre="shooter" data-name="counter strike 2">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600" alt="CS2">
+            <div class="card-content">
+                <span class="category">SHOOTER</span>
+                <h3>Counter-Strike 2</h3>
+                <p>Командна гра, тактика та змагання.</p>
+                <div class="card-footer">
+                    <span class="rating">⭐ 9.0</span>
+                    <button onclick="showGame('Counter-Strike 2')">Детальніше</button>
+                    <button onclick="addFavorite('Counter-Strike 2')">❤️</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-genre="action" data-name="fortnite">
+            <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=600" alt="Fortnite">
+            <div class="card-content">
+                <span class="category">ACTION</span>
+                <h3>Fortnite</h3>
+                <p>Динамічні матчі та різноманітні режими.</p>
+                <div class="card-footer">
+                    <span class="rating">⭐ 8.8</span>
+                    <button onclick="showGame('Fortnite')">Детальніше</button>
+                    <button onclick="addFavorite('Fortnite')">❤️</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-genre="adventure" data-name="zelda">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600" alt="Zelda">
+            <div class="card-content">
+                <span class="category">ADVENTURE</span>
+                <h3>Zelda</h3>
+                <p>Дослідження фантастичних земель та загадки.</p>
+                <div class="card-footer">
+                    <span class="rating">⭐ 9.7</span>
+                    <button onclick="showGame('Zelda')">Детальніше</button>
+                    <button onclick="addFavorite('Zelda')">❤️</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-genre="sandbox" data-name="terraria">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Terraria">
+            <div class="card-content">
+                <span class="category">SANDBOX</span>
+                <h3>Terraria</h3>
+                <p>Досліджуй, будуй та відкривай нові можливості.</p>
+                <div class="card-footer">
+                    <span class="rating">⭐ 9.1</span>
+                    <button onclick="showGame('Terraria')">Детальніше</button>
+                    <button onclick="addFavorite('Terraria')">❤️</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-genre="shooter" data-name="valorant">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600" alt="Valorant">
+            <div class="card-content">
+                <span class="category">SHOOTER</span>
+                <h3>Valorant</h3>
+                <p>Тактичний шутер із унікальними героями.</p>
+                <div class="card-footer">
+                    <span class="rating">⭐ 8.9</span>
+                    <button onclick="showGame('Valorant')">Детальніше</button>
+                    <button onclick="addFavorite('Valorant')">❤️</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-genre="adventure" data-name="roblox">
+            <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=600" alt="Roblox">
+            <div class="card-content">
+                <span class="category">ADVENTURE</span>
+                <h3>Roblox</h3>
+                <p>Тисячі світів та ігор від спільноти.</p>
+                <div class="card-footer">
+                    <span class="rating">⭐ 8.7</span>
+                    <button onclick="showGame('Roblox')">Детальніше</button>
+                    <button onclick="addFavorite('Roblox')">❤️</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <p id="empty" style="display:none;text-align:center;margin:30px;color:#aaa">
+        Ігор не знайдено!
+    </p>
+
+</section>
+
+<section class="favorites" id="favorites">
+    <div class="section-heading">
+        <small>YOUR COLLECTION</small>
+        <h2>❤️ ОБРАНІ ІГРИ</h2>
+    </div>
+
+    <div class="favorite-list" id="favoriteList">
+        <p style="text-align:center;color:#aaa">
+            Ти ще не додав жодної гри.
+        </p>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="section-heading">
+        <small>ABOUT US</small>
+        <h2>ПРО GAMEZONE</h2>
+    </div>
+
+    <p>
+        GAMEZONE — це навчальний вебпроєкт,
+        присвячений світу відеоігор.
+
+        Тут можна переглядати каталог ігор,
+        шукати улюблені проєкти, фільтрувати їх
+        за жанрами та створювати власний список обраного.
+
+        Сайт створений за допомогою HTML, CSS та JavaScript.
+    </p>
+</section>
+
+<section class="contact">
+    <div class="section-heading">
+        <small>GET IN TOUCH</small>
+        <h2>ЗВОРОТНИЙ ЗВ'ЯЗОК</h2>
+    </div>
+
+    <form onsubmit="sendMessage(event)">
+        <input type="text" id="username"
+        placeholder="Твоє ім'я" required>
+
+        <input type="email" id="email"
+        placeholder="Твій Email" required>
+
+        <textarea id="messageText"
+        placeholder="Напиши повідомлення..." required></textarea>
+
+        <button class="btn" type="submit">НАДІСЛАТИ</button>
+
+        <p id="message"></p>
+    </form>
+</section>
+
+<footer>
+    <div class="logo">GAME<span>ZONE</span></div>
+    <p>© 2026 GAMEZONE. Усі права захищені.</p>
+    <p>Навчальний проєкт HTML + CSS + JavaScript</p>
+</footer>
+
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <button class="close" onclick="closeModal()">✕</button>
+        <h2 id="modalTitle"></h2>
+        <p id="modalText"></p>
+        <button class="btn" onclick="closeModal()">ЗАКРИТИ</button>
+    </div>
+</div>
+
+<script>
+
+const descriptions = {
+    "Minecraft": "Пісочниця з відкритим світом, будівництвом, дослідженням та виживанням.",
+    "GTA V": "Пригодницька гра з великим відкритим світом та цікавими місіями.",
+    "Counter-Strike 2": "Командний тактичний шутер із змагальним режимом.",
+    "Fortnite": "Популярна гра з різноманітними режимами та творчими можливостями.",
+    "Zelda": "Пригодницька гра з дослідженням світу та розв'язанням загадок.",
+    "Terraria": "Гра про дослідження, створення предметів та будівництво.",
+    "Valorant": "Тактичний командний шутер з унікальними персонажами.",
+    "Roblox": "Платформа з великою кількістю ігор, створених користувачами."
+};
+
+function filterGames() {
+    const search = document.getElementById("search").value.toLowerCase();
+    const genre = document.getElementById("genre").value;
+
+    const cards = document.querySelectorAll(".card");
+    let count = 0;
+
+    cards.forEach(card => {
+        const name = card.dataset.name;
+        const category = card.dataset.genre;
+
+        const matchesName = name.includes(search);
+        const matchesGenre = genre === "all" || genre === category;
+
+        if (matchesName && matchesGenre) {
+            card.style.display = "block";
+            count++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    document.getElementById("empty").style.display =
+        count === 0 ? "block" : "none";
+}
+
+function showGame(name) {
+    document.getElementById("modalTitle").textContent = name;
+    document.getElementById("modalText").textContent =
+        descriptions[name] || "Інформація про гру.";
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+function toggleTheme() {
+    document.body.classList.toggle("light");
+
+    const button = document.querySelector(".theme");
+
+    button.textContent =
+        document.body.classList.contains("light") ? "☀️" : "🌙";
+}
+
+let favorites = [];
+
+function addFavorite(name) {
+    if (favorites.includes(name)) {
+        favorites = favorites.filter(game => game !== name);
+        alert("Гру видалено з обраного!");
+    } else {
+        favorites.push(name);
+        alert("Гру додано до обраного!");
+    }
+
+    updateFavorites();
+}
+
+function updateFavorites() {
+    const list = document.getElementById("favoriteList");
+
+    list.innerHTML = "";
+
+    if (favorites.length === 0) {
+        list.innerHTML =
+            '<p style="text-align:center;color:#aaa">Тут поки порожньо.</p>';
+        return;
+    }
+
+    favorites.forEach(game => {
+        const item = document.createElement("div");
+        item.className = "favorite-item";
+
+        const name = document.createElement("span");
+        name.textContent = "🎮 " + game;
+
+        const remove = document.createElement("button");
+        remove.textContent = "Видалити";
+        remove.className = "btn";
+
+        remove.onclick = function() {
+            favorites = favorites.filter(item => item !== game);
+            updateFavorites();
+        };
+
+        item.appendChild(name);
+        item.appendChild(remove);
+
+        list.appendChild(item);
+    });
+}
+
+function sendMessage(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("username").value;
+
+    document.getElementById("message").textContent =
+        "Дякуємо, " + name + "! Повідомлення прийнято.";
+
+    event.target.reset();
+}
+
+document.getElementById("modal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeModal();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeModal();
+    }
+});
+
+document.getElementById("totalGames").textContent =
+    document.querySelectorAll(".card").length;
+
+</script>
+
+</body>
+</html>
